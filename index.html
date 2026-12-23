@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Module 3 · Segment 2 · Your Row on the Schedule</title>
+<link rel="preload" href="fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/seg5.css?v=20261222">
+<link rel="stylesheet" href="css/look3.css?v=20261222">
+<link rel="stylesheet" href="css/stages.css?v=20261222">
+<link rel="stylesheet" href="css/m3-common.css?v=20261222">
+<link rel="stylesheet" href="css/seg2.css?v=20261222">
+</head>
+<body>
+<div class="panel">
+  <button class="icon-btn light fs-btn fs-home" type="button" title="Full screen" aria-label="Full screen"><svg class="fs-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg class="fs-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
+    <!-- Roadmap: the seven stages on the left, the chosen stage on the right (same screen as the Speech and Text tools) -->
+  <main id="pathView" class="home-wrap">
+    <nav class="roadmap" id="roadmap" aria-label="Stages of Segment 2">
+      <svg class="rm-line" id="rmLine" aria-hidden="true"></svg>
+      <div class="map-head"><div class="crumb">Module 3 · Segment 2</div><h1 class="map-title">Your Row on the Schedule</h1></div>
+      <h2 class="rm-title" id="rmTitle">Your 7 stages</h2>
+      <ol class="rm-steps" id="rmSteps"></ol>
+      <div class="seg-prog" id="topProg"><span class="bars" id="segBars"></span><em>0 of 7 done</em></div>
+    </nav>
+    <section class="overview" id="overview" aria-live="polite"></section>
+  </main>
+
+  <!-- One stage at a time -->
+  <section id="stageView" class="stage-view" hidden>
+    <header class="stage-head">
+      <button class="icon-btn light" id="backBtn" type="button" title="Back to the stages" aria-label="Back to the stages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="dots" id="stDots" aria-hidden="true"></div>
+      <img class="st-icon" id="stIcon" src="assets/icons/st1-board.webp" alt="">
+      <div class="st-title"><h2 id="stName">Your Row on the Schedule</h2></div>
+      <div class="audio-btns">
+        <button class="hint-btn" id="hintBtn" type="button" title="Get a hint" aria-label="Get a hint" hidden><span class="hint-sw"></span><b>Hint</b></button>
+        <button class="icon-btn light" id="pauseBtn" type="button" title="Pause" aria-label="Pause"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1.3"/><rect x="13.5" y="5" width="4" height="14" rx="1.3"/></svg></button>
+        <button class="icon-btn light" id="speakBtn" type="button" title="Listen" aria-label="Listen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>
+        <button class="icon-btn light fs-btn" type="button" title="Full screen" aria-label="Full screen"><svg class="fs-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg class="fs-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
+      </div>
+      <div class="clock lv-timer" id="clock" role="timer" title="Time left">
+        <svg class="lv-arc" viewBox="0 0 76 42" aria-hidden="true"><path class="lv-track" d="M6 38 A32 32 0 0 1 70 38" pathLength="1"/><path class="lv-fill" d="M6 38 A32 32 0 0 1 70 38" pathLength="1"/></svg>
+        <b id="clockTxt">8:00</b>
+      </div>
+    </header>
+    <div class="instr" id="instr" hidden><p id="instrText"></p></div>
+    <div class="stage-body" id="stBody"></div>
+    <div class="fb" id="fb" hidden>
+      <div class="fb-ico" id="fbIco"></div>
+      <p class="fb-msg" id="fbMsg"></p>
+      <button class="btn primary" id="fbNext" type="button" hidden>Continue</button>
+    </div>
+  </section>
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-art" id="modalArt"></div>
+    <h3 id="modalTitle">Time is up</h3>
+    <p id="modalText"></p>
+    <div class="modal-btns" id="modalBtns"></div>
+  </div>
+</div>
+
+<div id="live" class="sr-only" aria-live="polite"></div>
+<script src="js/saa-bridge.js?v=20261222"></script>
+<script src="js/lines.js?v=20261222"></script>
+<script src="js/swiftee.js?v=20261222"></script>
+  <!-- Sound on / off: bottom left, above the jump menu -->
+  <button class="mute-fab" id="muteBtn" type="button" title="Sound on · tap to turn it off" aria-label="Sound on · tap to turn it off" aria-pressed="false">
+    <svg class="snd-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+    <svg class="snd-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+  </button>
+  <!-- Previous / next part of the stage: bottom right, inside a stage -->
+  <div class="part-nav" aria-label="Move between the parts of the stage">
+    <button class="pn-btn" id="prevPart" type="button" title="Back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="pn-btn" id="nextPart" type="button" title="Next" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <!-- Jump menu inside a stage: a round icon at the bottom left -->
+  <label class="jump-fab" title="Jump to a part">
+    <span class="sr-only">Jump to a part of the segment</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="3.6" cy="6" r="1.2" fill="currentColor" stroke="none"/><circle cx="3.6" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="3.6" cy="18" r="1.2" fill="currentColor" stroke="none"/></svg>
+    <select class="jump-select"></select>
+  </label>
+  <div class="cap" id="cap" aria-hidden="true"></div>
+  <script src="js/seg2.js?v=20261222"></script>
+</body>
+</html>

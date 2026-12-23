@@ -1,0 +1,495 @@
+/* Segment 5 · the screens this segment adds to the Segment 6 look (loads after seg5.css and look3.css).
+   Same tokens: navy #0E1A40, white cards on the light panel, Outfit, radii 28 / 20 / 14. */
+
+/* ---------- a picture that must show whole (the sign collage, the map) ---------- */
+.photo.contain, .scene-wrap .photo.contain { background: #fff; }
+.photo.contain .bg, .scene-wrap .photo.contain .bg { object-fit: contain !important; padding: 2%; box-sizing: border-box; background: #fff; }
+
+/* ---------- Stage 1 · the story: one picture after another, speech bubbles on it, the narrator under it ---------- */
+.scene-wrap.story .photo .bg { opacity: 0; transition: opacity .7s ease; }
+/* the scenes change by a soft cross-fade only: no zoom (the picture stays exactly as the opening left it) */
+.scene-wrap.story .photo .bg.on { opacity: 1; }
+.says { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.say-bub { position: absolute; box-sizing: border-box; padding: 10px 16px 12px; border-radius: 18px; background: #fff; color: var(--frame);
+  font-weight: 650; font-size: clamp(15px, 1.35vw, calc(21px * var(--uz, 1))); line-height: 1.3; box-shadow: 0 0 0 2.5px var(--frame), 0 14px 26px -14px rgba(14, 26, 64, .55);
+  animation: bubIn .35s cubic-bezier(.34, 1.35, .64, 1) both; transition: opacity .3s; }
+.say-bub b { display: block; font-size: .62em; letter-spacing: .08em; text-transform: uppercase; color: var(--fix); margin-bottom: 2px; }
+.say-bub::after { content: ""; position: absolute; top: 100%; left: calc(var(--tail, 20%) - 9px); width: 18px; height: 14px; background: #fff;
+  clip-path: polygon(0 0, 100% 0, 50% 100%); filter: drop-shadow(0 2.5px 0 var(--frame)); }
+.say-bub.past { opacity: .6; }
+@keyframes bubIn { from { opacity: 0; transform: translateY(8px) scale(.94); } to { opacity: 1; transform: none; } }
+.story-cap { min-height: 2.8em; }
+.story-cap:empty { visibility: hidden; }
+
+/* ---------- questions: the question line in the answer box ---------- */
+.task-q { margin: 0 0 14px; font-weight: 750; font-size: clamp(17px, 1.5vw, 22px); color: var(--frame); }
+.lay .box.lay-r:has(> .task-q) { justify-content: flex-start !important; }
+.row-btns { display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin-top: 16px; }
+.row-btns .sel-n { margin-right: auto; color: var(--muted); font-weight: 600; }
+
+/* a picture on the left with a caption */
+.pic-card { margin: 0; display: flex; flex-direction: column; gap: 12px; height: 100%; min-height: 0; }
+.pic-card img { width: 100%; flex: 1 1 auto; min-height: 0; object-fit: cover; border-radius: 18px; display: block; }
+.pic-card figcaption { text-align: center; font-weight: 650; color: var(--frame); font-size: clamp(16px, 1.4vw, 20px); }
+
+/* ---------- Stage 2 · picture answers ---------- */
+.choice.pics .opts { grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; }
+.choice.pics .opt { display: flex; flex-direction: column; align-items: stretch; gap: 8px; padding: 8px 8px 12px !important; text-align: center; font-size: clamp(15px, 1.3vw, 19px) !important; }
+.choice.pics .opt::before { display: none !important; }
+.choice.pics .opt img { width: 100%; aspect-ratio: 216 / 116; object-fit: cover; border-radius: 12px; display: block; }
+.choice.pics .opt b { font-weight: 700; }
+.lay .lay-r > .choice.pics { flex: 1; }
+.lay .lay-r > .choice.pics .opt { height: auto; }
+
+/* what happened: type or record */
+.lay-r textarea#note { width: 100%; box-sizing: border-box; min-height: 120px; flex: 1 1 auto; resize: none; padding: 14px 16px; border-radius: 16px;
+  border: 1.5px solid var(--line); background: #fff; font-size: clamp(16px, 1.4vw, 20px); line-height: 1.45; outline: none; }
+.lay-r textarea#note:focus { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(53, 87, 197, .15); }
+.rec-row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+.rec-row audio { height: 36px; max-width: 220px; }
+.rec-btn { display: inline-flex; align-items: center; gap: 8px; }
+.rec-btn svg { width: 18px; height: 18px; }
+.rec-btn.live { color: #b42318; box-shadow: inset 0 0 0 2px #f3b7b0; }
+.opt-note { color: var(--muted); font-weight: 600; margin-left: auto; }
+
+/* ---------- Stage 3 · the reading card ---------- */
+.lay.read-lay .lay-l { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+.reading { display: flex; flex-direction: column; min-height: 0; flex: 1 1 auto; }
+.read-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.read-top h3 { margin: 0; font-size: clamp(20px, 1.8vw, 28px); color: var(--frame); letter-spacing: -.01em; }
+.listen-btn { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border: 0; border-radius: 999px; cursor: pointer;
+  background: var(--soft); color: var(--frame); font-weight: 700; }
+.listen-btn svg { width: 18px; height: 18px; }
+.listen-btn.on { background: var(--frame); color: #fff; }
+.passage { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-right: 8px; overscroll-behavior: contain; }
+.passage p { margin: 0 0 12px; padding: 4px 8px; margin-left: -8px; border-radius: 12px; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.6; color: #2b2f3a;
+  transition: background-color .3s, box-shadow .3s; }
+.passage p.paraglow { background: var(--hl); box-shadow: 0 0 0 6px var(--hl); }
+.passage .tw { font: inherit; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline dotted 2px; text-underline-offset: 4px; }
+.q-pic { width: 100%; max-height: 28%; object-fit: cover; object-position: center 2%; border-radius: 14px; margin-bottom: 12px; flex: none; }
+.gloss-box { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+.side-h { margin: 0 0 8px; font-size: clamp(17px, 1.4vw, 21px); color: var(--frame); }
+.gloss { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 6px; flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+.gloss li { display: flex; align-items: flex-start; gap: 10px; font-size: clamp(14px, 1.1vw, 16px); line-height: 1.35; color: #3d4250; }
+.gloss li b { color: var(--frame); }
+.gl { flex: none; width: 30px; height: 30px; border-radius: 50%; border: 0; display: grid; place-items: center; background: var(--soft); color: var(--accent); cursor: pointer; }
+.gl svg { width: 16px; height: 16px; }
+#readDone { align-self: stretch; }
+
+/* select two signs */
+.sign-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; flex: 1 1 auto; }
+.sign-pick .scard { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; padding: 14px !important; }
+.sign-pick .scard::before { display: none !important; }
+.sign-pick .scard .sign { width: clamp(52px, 5.5vw, 78px); height: auto; }
+.sign-pick .scard b { font-size: clamp(15px, 1.3vw, 19px); }
+.sign-pick .scard.on { border-color: var(--accent); background: #eef2fd; box-shadow: 0 0 0 3px rgba(53, 87, 197, .18); }
+
+/* ---------- Stage 4 · the signs ---------- */
+.signs-box { align-items: stretch; }
+.seen-n { margin: 12px 0 0; text-align: center; color: var(--muted); font-weight: 650; }
+.flip-grid, .sg-targets { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 18px); }
+.flip { position: relative; aspect-ratio: 1 / .86; border: 0; padding: 0; background: none; cursor: pointer; perspective: 900px; }
+.flip .face { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 10px;
+  border-radius: 18px; background: #fff; box-shadow: 0 0 0 1.5px var(--line), 0 10px 20px -14px rgba(14, 26, 64, .45); backface-visibility: hidden;
+  transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+.flip .face.back { transform: rotateY(180deg); background: #eef2fd; text-align: center; }
+.flip .face.back b { color: var(--frame); font-size: clamp(15px, 1.35vw, 20px); }
+.flip .face.back small { color: #3d4250; font-size: clamp(12px, 1vw, 15px); line-height: 1.3; }
+.flip.turned .face.front { transform: rotateY(-180deg); }
+.flip.turned .face.back { transform: rotateY(0); }
+.flip .sign, .sg-target .sign { width: 62%; height: auto; max-height: 76%; }
+.flip.seen .face.front::after { content: "✓"; position: absolute; top: 8px; right: 10px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--good); color: #fff; font-size: 12px; font-weight: 800; }
+
+.sg-target { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 10px 8px;
+  border-radius: 18px; background: #fff; box-shadow: 0 0 0 1.5px var(--line); cursor: pointer; transition: box-shadow .2s, background-color .2s; }
+.sg-target .sign { width: clamp(48px, 5vw, 72px); }
+.sg-target .slot { min-height: 30px; width: 100%; display: grid; place-items: center; border-radius: 10px; border: 2px dashed #E3E6EB; font-weight: 700; color: var(--good); font-size: clamp(13px, 1.1vw, 16px); }
+.sg-target.ok { background: var(--good-soft); box-shadow: 0 0 0 2px #9fd8b4; cursor: default; }
+.sg-target.ok .slot { border: 0; }
+.sg-target.over { box-shadow: 0 0 0 3px var(--accent); background: #eef2fd; }
+.sg-target.hintglow { box-shadow: 0 0 0 4px #FFE08A, 0 0 0 10px rgba(255, 224, 138, .45); }
+.bank { position: relative; margin-top: 18px; padding: 22px 16px 14px; border-radius: 18px; background: var(--soft); }
+.bank-tab { position: absolute; top: -12px; left: 16px; padding: 3px 12px; border-radius: 999px; background: var(--frame); color: #fff; font-size: 12.5px; font-weight: 700; }
+.tiles { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.tile { touch-action: none; user-select: none; padding: 10px 18px; border-radius: 12px; border: 1.5px solid var(--line); background: #fff; cursor: grab;
+  font-weight: 700; font-size: clamp(14px, 1.2vw, 18px); color: var(--frame); box-shadow: 0 3px 0 var(--line); transition: transform .12s, box-shadow .12s, border-color .2s; }
+.tile.sel { border-color: var(--accent); background: #eef2fd; box-shadow: 0 0 0 3px rgba(53, 87, 197, .2); }
+.tile.dragging { cursor: grabbing; z-index: 50; position: relative; box-shadow: 0 16px 28px -12px rgba(14, 26, 64, .45); }
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-wrap.story .photo .bg.on { animation: none; }
+  .flip .face { transition: none; }
+  .say-bub { animation: none; }
+}
+
+/* ---------- picture screens (the story, its end, the bridges): the picture, and her words under it ---------- */
+.scene-wrap.s5 { flex-direction: column !important; gap: 14px; }
+/* picture screens with a chart of signs or a map: 64% of the screen height, 16:9, the words under the picture */
+.scene-wrap.s5 .photo { width: min(1700px, 100%, calc(64.3vh * 16 / 9)) !important; flex: none; }
+/* Stage 1 story and the full picture screens: the same size and place as the opening picture once it has grown
+   (it fills the stage area under the title: 1079 × 607 on a 1440 × 812 screen); the words sit inside it, at the bottom */
+.scene-wrap.s5.story .photo, .scene-wrap.s5.full .photo { width: min(100%, calc((var(--bodyH, calc(100vh - 205px)) - 20px) * 16 / 9)) !important; }
+.scene-wrap.s5.story .scene-cap, .scene-wrap.s5.full .scene-cap {
+  position: absolute; left: 50%; bottom: clamp(14px, 2.6vh, 28px); translate: -50% 0; z-index: 3; box-sizing: border-box;
+  width: max-content; max-width: 88%; min-height: 0; margin: 0; padding: clamp(10px, 1.5vh, 16px) clamp(18px, 2vw, 30px);
+  border-radius: 22px; background: #fff; box-shadow: 0 0 0 1px rgba(14, 26, 64, .06), 0 14px 30px -14px rgba(14, 26, 64, .55); }
+.scene-wrap.s5 .photo::after { display: none; }
+.scene-wrap.s5 .scene-cap { margin: 0; max-width: min(980px, 100%); text-align: center; font-weight: 700; color: var(--frame); font-size: clamp(17px, 1.6vw, calc(24px * var(--uz, 1))) !important; line-height: 1.4; }
+.scene-wrap.s5.nar-focus { box-shadow: none !important; }
+
+/* (stronger than the shared answer-panel rules in look3.css) */
+.lay .lay-r > .choice.pics .opts { grid-template-columns: 1fr 1fr !important; grid-auto-rows: minmax(0, 1fr) !important; gap: 12px !important; min-height: 0; }
+.lay .lay-r > .choice.pics .opt { height: 100%; min-height: 0; padding: 8px 8px 10px !important; font-size: clamp(15px, 1.3vw, 19px) !important; justify-content: center; }
+.lay .lay-r > .choice.pics .opt img { flex: 1 1 auto; min-height: 0; height: 0; aspect-ratio: auto; }
+
+/* ---------- no white card behind pictures (everywhere in this segment) ---------- */
+/* Your Turn: the picture and its caption sit straight on the page, not in a white panel */
+#stBody .lay .lay-l:has(> .pic-card) { background: none !important; box-shadow: none !important; border: 0 !important; padding: 0 !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+#stBody .lay .lay-l:has(> .pic-card)::before, #stBody .lay .lay-l:has(> .pic-card)::after { display: none !important; }
+.pic-card img { box-shadow: 0 18px 36px -22px rgba(14, 26, 64, .55); }
+/* the chart of signs and the map: no white box (map-clear.webp: the map with its white background made see-through) */
+.photo.contain, .scene-wrap .photo.contain, .scene-wrap.intro.grow .photo.contain { background: transparent !important; box-shadow: none !important; }
+.photo.contain .bg, .scene-wrap .photo.contain .bg { background: transparent !important; }
+.photo.contain::before, .photo.contain::after { display: none !important; }
+
+/* the same gap under the instruction panel as above it (see Space in seg5.js); the panel is zoomed by --uz, so 20px grows with it */
+#stageView #instr { margin-bottom: 20px !important; }
+
+/* ---------- Reading Card text sizes, from the reading card mock-up (measured against the width of each card) ---------- */
+.read-top h3 { font-size: clamp(26px, 2.39vw, 37px); }                       /* the passage title: 1.33× */
+.passage p { font-size: clamp(17px, 1.38vw, 20.5px); line-height: 1.4; }     /* the passage: 1.06×, lines a little closer */
+.side-h { font-size: clamp(20px, 1.68vw, 25px); }                            /* "Glossary": 1.2× */
+#readDone { font-size: clamp(19px, 1.56vw, 23px); }                          /* "I've finished reading": 1.16× */
+
+/* ---------- Reading Card: one wide card — the passage, then the glossary, then "I've finished reading", in one scroll ---------- */
+#stBody .lay.read-full { display: flex !important; flex-direction: column; grid-template-columns: none !important; }
+#stBody .lay.read-full > .lay-l { flex: 1 1 auto; width: 100% !important; max-width: none !important; min-height: 0; box-sizing: border-box; }
+.read-full .passage { padding-right: 14px; }
+.read-full .gloss-in { margin-top: clamp(14px, 2.4vh, 24px); padding-top: clamp(14px, 2.4vh, 22px); border-top: 2px solid var(--line, #E4E7EE); }
+.read-full .gloss-in .side-h { margin-bottom: 12px; }
+.read-full .gloss { overflow: visible; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 28px; margin: 0; flex: none; }
+.read-full .gloss li { font-size: clamp(15px, 1.2vw, 18px); }
+.read-full .read-done { display: flex; justify-content: center; padding: clamp(18px, 3vh, 28px) 0 6px; }
+.read-full #readDone { min-width: min(420px, 100%); padding: 14px 32px; }
+@media (max-width: 700px) { .read-full .gloss { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- the meaning of a dotted word: a pop-up above the word (on top of the page, never cropped) ---------- */
+.gloss-pop { position: fixed; z-index: 90; box-sizing: border-box; width: max-content; max-width: min(340px, calc(100vw - 16px));
+  padding: calc(10px * var(--uz, 1)) calc(14px * var(--uz, 1)); border-radius: 14px; background: #171A23; color: #fff;
+  font: 400 calc(16px * var(--uz, 1))/1.4 "Outfit", Inter, system-ui, sans-serif; box-shadow: 0 16px 34px -14px rgba(14, 26, 64, .6);
+  pointer-events: auto; animation: gpIn .18s ease-out both; }
+.gloss-pop b { display: block; color: #FFD66B; font-weight: 750; margin-bottom: 2px; }
+.gloss-pop .gp-tail { position: absolute; left: calc(var(--tail, 50%) - 8px); top: 100%; width: 0; height: 0; border: 8px solid transparent; border-top-color: #171A23; border-bottom: 0; }
+.gloss-pop.below .gp-tail { top: auto; bottom: 100%; border-top: 0; border-bottom: 8px solid #171A23; }
+@keyframes gpIn { from { opacity: 0; translate: 0 4px; } to { opacity: 1; translate: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .gloss-pop { animation: none; } }
+/* the passage scrolls inside its card: leave room on the left and top so a paragraph's highlight ring is not cut */
+.passage { padding-left: 12px !important; margin-left: -12px; padding-top: 8px; margin-top: -8px; }
+
+/* ---------- sound on / off (above the jump menu) and previous / next part (bottom right) ---------- */
+.mute-fab, .pn-btn { width: 46px; height: 46px; border: 0; border-radius: 50%; background: #fff; color: var(--ink, #12162A); display: grid; place-items: center; cursor: pointer; padding: 0;
+  box-shadow: 0 1px 2px rgba(16,24,40,.06), 0 6px 16px -4px rgba(16,24,40,.22); transition: transform .15s, box-shadow .15s, opacity .15s; }
+.mute-fab:hover, .pn-btn:not(:disabled):hover { transform: translateY(-2px); box-shadow: 0 1px 2px rgba(16,24,40,.06), 0 10px 22px -6px rgba(16,24,40,.28); }
+.mute-fab:focus-visible, .pn-btn:focus-visible { outline: 3px solid #3557C5; outline-offset: 2px; }
+.mute-fab svg, .pn-btn svg { width: 22px; height: 22px; }
+.mute-fab { position: fixed; left: 18px; bottom: 76px; z-index: 60; }
+.mute-fab .snd-off { display: none; }
+.mute-fab.off { color: #B42318; }
+.mute-fab.off .snd-on { display: none; }
+.mute-fab.off .snd-off { display: block; }
+.part-nav { position: fixed; right: 18px; bottom: 18px; z-index: 60; display: flex; gap: 10px; }
+body:not(.in-stage) .part-nav { display: none; }
+.pn-btn:disabled { opacity: .4; cursor: default; box-shadow: 0 1px 2px rgba(16,24,40,.06); }
+
+/* =====================================================================================================
+   UI review fixes (Dec 2026): feedback titles, readable line length, contrast, tap targets, drop spots,
+   bottom buttons kept clear of the feedback bar, sign card backs, the learner's own answer, phones
+   ===================================================================================================== */
+/* feedback bar: "Not quite." / "That's right!" / "Here it is." read as a title, not only as a colour */
+#fb .fb-title { display: inline; margin-right: .2em; font-weight: 700 !important; white-space: normal; }
+#fb.good .fb-title { color: #136C3E; }
+#fb.fix .fb-title, #fb.reveal .fb-title { color: #0E1A40; }
+#fb .fb-title .vo { font-weight: inherit; }
+/* an answer shown after the 2nd try: the bulb comes back (Swiftee is not there then) */
+.fb.reveal .fb-ico { display: grid !important; }
+/* the bottom buttons move up above the feedback bar while it shows (--fbLift: set by FB.lift) */
+.mute-fab, .jump-fab, .part-nav { transition: translate .2s ease, transform .15s, box-shadow .15s, opacity .15s; }
+body.notif-on .mute-fab, body.notif-on .jump-fab, body.notif-on .part-nav { translate: 0 calc(-1 * var(--fbLift, 0px)); }
+
+
+/* contrast: small text dark enough to read (design-guide colours) */
+.roadmap .map-head .crumb, .home-wrap .crumb { color: #6A7080 !important; }
+.rm-here, .rm-txt .rm-here { color: #136C3E !important; }
+.instr .task-help, #instr .task-help { color: #0E1A40 !important; }
+
+/* dotted glossary words: a 44px tall tap area without changing how they look */
+.passage .tw { position: relative; }
+.passage .tw::after { content: ""; position: absolute; left: -2px; right: -2px; top: 50%; height: 44px; translate: 0 -50%; }
+
+/* matching: the empty drop spots are easy to see */
+.sg-target:not(.ok) .slot { border: 2px dashed #3557C5 !important; background: #F3F5FD; }
+
+/* sign gallery: the back of a card keeps a small copy of its sign */
+.flip .face.back { gap: 4px; }
+.flip .face.back .back-sign { display: block; width: 34%; flex: none; }
+.flip .face.back .back-sign .sign { width: 100%; height: auto; max-height: none; display: block; }
+
+/* Your Turn: what the learner wrote (or recorded) comes back on the next screen */
+.you-said { position: absolute; left: clamp(12px, 1.6vw, 24px); top: clamp(12px, 1.6vw, 24px); z-index: 3; margin: 0; max-width: min(46%, 520px);
+  display: flex; flex-direction: column; gap: 4px; padding: 12px 18px; border-radius: 20px; background: #fff; color: #0E1A40;
+  box-shadow: 0 10px 26px -12px rgba(14, 26, 64, .45); font-size: clamp(16px, 1.3vw, 19px); line-height: 1.35; }
+.you-said small { font-size: 14px; font-weight: 700; color: #6A7080; text-transform: uppercase; letter-spacing: .04em; }
+.you-said span { font-weight: 600; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.you-said audio { width: 260px; max-width: 100%; height: 36px; }
+
+/* ---------- phones (700px wide and less): one column that scrolls; nothing is cut or shrunk to fit ---------- */
+@media (max-width: 700px) {
+  /* home: the stage list, then the chosen stage, then Start — the page scrolls */
+  .home-wrap .overview { overflow: visible !important; height: auto !important; min-height: 0 !important; max-height: none !important; }
+  .home-wrap .ov-title { font-size: 40px !important; line-height: 1.05 !important; }
+  .home-wrap .ov-short { font-size: 17px !important; }
+  .home-wrap { padding-bottom: 140px !important; }
+
+  /* stage header: Back + title on the first row; the progress dots, buttons and timer on the second */
+  .stage-head { display: flex !important; flex-wrap: wrap !important; align-items: center !important; gap: 8px 10px !important; }
+  .stage-head #backBtn { order: 0; }
+  .stage-head .st-title { order: 1; flex: 1 1 0; min-width: 0; text-align: left !important; }
+  .stage-head .st-title h2 { font-size: 22px !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .stage-head .dots { order: 2; flex-basis: 100%; height: 0; margin: 0; }
+  .stage-head .dots:not([hidden]) { flex-basis: auto; height: auto; }
+  .stage-head .audio-btns { order: 3; margin-left: auto !important; }
+  .stage-head .clock { order: 4; }
+  .stage-head .st-icon { display: none !important; }
+  #stageView #instr { margin-bottom: 14px !important; }
+  #instr p { font-size: 17px !important; }
+
+  /* the stage body scrolls; room at the bottom for the round buttons */
+  #stBody { overflow-y: auto !important; overflow-x: hidden !important; padding-bottom: 84px !important; -webkit-overflow-scrolling: touch; }
+  #stBody > * { zoom: 1 !important; }
+
+  /* every two-part screen: one column (picture or passage first, then the answers) */
+  #stBody .lay { display: flex !important; flex-direction: column !important; grid-template-columns: none !important; gap: 14px !important; height: auto !important; min-height: 0 !important; }
+  #stBody .lay > .lay-l, #stBody .lay > .lay-r { width: 100% !important; max-width: none !important; flex: none !important; min-height: 0 !important; height: auto !important; box-sizing: border-box; }
+  /* the reading questions: the passage in a shorter scrolling box above the answers */
+  #stBody .lay.read-lay:not(.read-full) > .lay-l { max-height: 46vh; display: flex; flex-direction: column; overflow: hidden; }
+  #stBody .lay.read-lay:not(.read-full) > .lay-l .reading { min-height: 0; display: flex; flex-direction: column; }
+  #stBody .lay.read-lay:not(.read-full) > .lay-l .passage { overflow-y: auto; min-height: 0; }
+  .read-top h3 { font-size: 26px !important; }
+  .read-top { flex-wrap: wrap; gap: 8px; }
+  .passage p { font-size: 17px !important; }
+  #stBody .lay.read-full > .lay-l { max-height: none; }
+  .read-full .passage { max-height: none !important; overflow: visible !important; }
+  /* answer cards: full width, one under the other */
+  #stBody .choice .opts { display: flex !important; flex-direction: column !important; gap: 10px !important; }
+  #stBody .choice .opt { min-height: 60px !important; height: auto !important; width: 100% !important; }
+  #stBody .sign-pick { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  #stBody textarea#note { width: 100% !important; min-height: 120px; box-sizing: border-box; }
+  #stBody .pic-card img { max-height: 34vh; width: 100%; object-fit: cover; }
+
+  /* signs: two a row (gallery) and three a row with the names under them (matching) */
+  .flip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .sg-targets { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .flip .face.back b { font-size: 17px !important; } .flip .face.back small { font-size: 14px !important; }
+  .sg-target .slot { font-size: 14px !important; }
+
+  /* opening scene: the picture full width, her words under it, the narrator under them */
+  .scene-wrap.intro { height: auto !important; }
+  .scene-wrap.intro .scene-frame { display: flex !important; flex-direction: column !important; align-items: stretch; gap: 14px; width: 100% !important; height: auto !important; aspect-ratio: auto !important; top: auto !important; }
+  .scene-wrap.intro .photo { position: relative !important; inset: auto !important; left: auto !important; top: auto !important; width: 100% !important; height: auto !important; aspect-ratio: 16 / 9; translate: none !important; transform: none !important; }
+  .scene-wrap.intro .intro-say { position: static !important; width: auto !important; inset: auto !important; translate: none !important; transform: none !important; font-size: 19px !important; }
+  .scene-wrap.intro .nar-card:not(.sw-card) { position: relative !important; inset: auto !important; left: auto !important; top: auto !important; bottom: auto !important; order: 3;
+    width: 136px !important; height: 180px !important; margin: 0 auto !important; translate: none !important; }
+
+  /* picture screens: the caption under the picture, not on it */
+  .scene-wrap.s5.full .photo { overflow: visible !important; }
+  .scene-wrap.s5.full .scene-cap { position: static !important; translate: none !important; transform: none !important; width: auto !important; max-width: none !important; margin-top: 12px !important; font-size: 17px !important; }
+  .you-said { position: static; max-width: none; margin: 0 0 12px; }
+  /* the story: the narrator's words under the picture, so they never cover it */
+  .scene-wrap.s5.story .photo { overflow: visible !important; margin-bottom: 150px !important; }
+  .scene-wrap.s5.story .story-cap { top: 100% !important; bottom: auto !important; left: 0 !important; right: 0 !important; translate: none !important; transform: none !important;
+    width: auto !important; max-width: none !important; margin: 12px 0 0 !important; font-size: 17px !important; }
+  .scene-wrap.s5.story .story-cap:empty { display: none; }
+
+  /* the stage uses the phone's width: 16px at each side */
+  #stageView { padding-left: 16px !important; padding-right: 16px !important; }
+  #stBody > * { margin-left: 0 !important; margin-right: 0 !important; max-width: 100% !important; }
+  .scene-wrap.s5.still .scene-cap { max-width: 100% !important; }
+  .stage-head .st-title { flex: 1 1 calc(100% - 64px) !important; }
+  .stage-head .dots:not([hidden]) { order: 2; flex: none; }
+  .home-wrap:not(.mid-map) .ov-in { grid-template-columns: minmax(0, 1fr) !important; }
+  .home-wrap:not(.mid-map) { padding-left: 16px !important; padding-right: 16px !important; }
+  .stage-head .fs-btn { display: none !important; }   /* phones: the browser is already full screen */
+  #stBody .lay.read-lay:not(.read-full) > .lay-l { max-height: 40vh !important; }
+  .home-wrap .ov-main, .home-wrap .ov-act { width: 100% !important; max-width: none !important; }
+  /* feedback bar: full width, text a size that fits */
+  #fb .fb-msg, #fb .fb-msg * { font-size: 16px !important; }
+  #fb:has(.hint-btn:not([hidden])) { padding-left: 86px !important; }
+  #fb .fb-sw { width: 70px !important; height: 70px !important; }
+}
+
+/* Your Turn: the picture is exactly as tall as the answers box next to it; its caption sits underneath */
+@media (min-width: 701px) {
+  #stBody .lay .lay-l:has(> .pic-card) { overflow: visible !important; }
+  .pic-card { position: relative; gap: 0; }
+  .pic-card img { height: 100%; }
+  .pic-card figcaption { position: absolute; top: 100%; left: 0; right: 0; margin-top: 12px; }
+}
+
+/* every screen: the content starts the same gap under the instruction panel (it is not centred in the space left) */
+#stBody > .lay { align-content: start !important; }
+
+/* buttons inside the stage (Record, Skip, Done, Check): a size that sits with the header buttons and the answer cards */
+#stBody .btn:not(#readDone) { min-height: 0 !important; height: auto !important; padding: 10px 22px !important; font-size: 17px !important; line-height: 1.3 !important; border-radius: 999px; }
+#stBody .rec-btn svg { width: 17px; height: 17px; }
+#stBody .row-btns { gap: 10px; }
+
+/* Your Turn: the mic sits in the bottom-right corner of the answer box. Recording: a moving sound wave and a timer */
+.note-box { position: relative; }
+.note-box textarea#note { padding-bottom: 78px !important; min-height: 190px; resize: none; }
+.mic-dock { position: absolute; right: 12px; bottom: 12px; display: flex; align-items: center; gap: 14px; padding: 4px; border-radius: 999px; background: transparent; transition: background .2s, box-shadow .2s, padding .2s; }
+.mic-dock .mic-time { display: none; font-weight: 800; font-size: 22px; color: #0E1A40; font-variant-numeric: tabular-nums; letter-spacing: .01em; padding-left: 18px; }
+.mic-dock.on { background: #fff; box-shadow: 0 6px 20px -8px rgba(14, 26, 64, .35); }
+.mic-dock.on .mic-time { display: block; }
+.mic-btn { width: 56px; height: 56px; flex: none; border: 0; padding: 0; border-radius: 50%; cursor: pointer; display: grid; place-items: center; color: #fff;
+  background: #0E1A40; box-shadow: 0 0 0 4px #fff, 0 8px 18px -6px rgba(14, 26, 64, .55); transition: transform .15s, background .2s; }
+.mic-btn:hover { transform: translateY(-2px); }
+.mic-btn:focus-visible { outline: 3px solid #3557C5; outline-offset: 4px; }
+.mic-btn .mic-ico svg { width: 24px; height: 24px; display: block; }
+.mic-btn .mic-wave { display: none; align-items: center; gap: 2.5px; height: 24px; }
+.mic-btn .mic-wave i { width: 2.5px; height: 30%; border-radius: 2px; background: #fff; animation: micWave .9s ease-in-out infinite; }
+.mic-btn .mic-wave i:nth-child(2n) { animation-delay: -.3s; } .mic-btn .mic-wave i:nth-child(3n) { animation-delay: -.55s; }
+.mic-btn .mic-wave i:nth-child(4n+1) { animation-duration: .75s; } .mic-btn .mic-wave i:nth-child(5) { animation-delay: -.15s; }
+@keyframes micWave { 0%, 100% { height: 25%; } 50% { height: 100%; } }
+.mic-dock.on .mic-btn { background: linear-gradient(135deg, #4C8DF0 0%, #6B4BD3 55%, #D33F7D 100%); box-shadow: 0 0 0 4px #fff, 0 0 0 5px #E4E7EE; }
+.mic-dock.on .mic-ico { display: none; }
+.mic-dock.on .mic-wave { display: flex; }
+@media (prefers-reduced-motion: reduce) { .mic-btn .mic-wave i { animation: none; height: 60%; } }
+.rec-row:not(:has(audio)) { justify-content: flex-end; }
+.rec-row audio { width: 230px; max-width: 100%; height: 36px; }
+/* answer box: the typing hint is a quiet placeholder; the mic and timer are smaller */
+.note-box textarea#note { font-size: 17px !important; line-height: 1.45 !important; padding-bottom: 62px !important; min-height: 170px; }
+.note-box textarea#note::placeholder { font-size: 16px; font-weight: 400; color: #6A7080; opacity: 1; }
+.mic-dock { right: 10px; bottom: 10px; gap: 10px; padding: 3px; }
+.mic-dock .mic-time { font-size: 16px; font-weight: 700; padding-left: 12px; }
+.mic-btn { width: 44px; height: 44px; box-shadow: 0 0 0 3px #fff, 0 6px 14px -6px rgba(14, 26, 64, .5); }
+.mic-dock.on .mic-btn { box-shadow: 0 0 0 3px #fff, 0 0 0 4px #E4E7EE; }
+.mic-btn .mic-ico svg { width: 20px; height: 20px; }
+.mic-btn .mic-wave { height: 18px; gap: 2px; }
+.mic-btn .mic-wave i { width: 2px; }
+/* "Optional": small and light, a side note */
+#stBody .opt-note { font-size: 13px !important; font-weight: 500 !important; color: #A4A9B4 !important; letter-spacing: .01em; }
+/* "Optional" sits at the left of the Skip / Done row; the box, the recording and the buttons are 16px apart */
+#stBody .row-btns .opt-note { margin-right: auto; margin-left: 0; }
+#stBody .note-box + .rec-row, #stBody .note-box ~ .row-btns { margin-top: 16px !important; }
+/* the answer box fills the card: the same padding above it as below the buttons */
+@media (min-width: 701px) {
+  #stBody .lay-r:has(> .note-box) { display: flex !important; flex-direction: column !important; justify-content: flex-start !important; }
+  #stBody .lay-r > .note-box { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
+  #stBody .lay-r > .note-box textarea#note { flex: 1 1 auto; height: auto !important; }
+  #stBody .lay-r > .row-btns, #stBody .lay-r > .rec-row { flex: none; }
+}
+
+/* how to answer: a short, small grey line at the top of the answer area (MCQs, typing, flipping, matching) */
+#stBody .act-hint { flex: none; margin: 0 0 12px; font-size: 14px; font-weight: 500; line-height: 1.3; color: #6A7080; text-align: left; }
+#stBody .signs-box > .act-hint { margin-bottom: 14px; }
+
+/* every sign is a square ChatGPT picture: keep it square and a touch larger to balance its white sticker border */
+.sign.sign-img { aspect-ratio: 1 / 1; object-fit: contain; display: block; transform: scale(1.12); -webkit-user-drag: none; user-select: none; }
+
+/* ---------- Your Turn picture options: a list of four rows, the picture on the left and the name beside it ---------- */
+#stBody .lay .lay-r > .choice.pics .opts { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; grid-auto-rows: minmax(0, 1fr) !important; gap: 12px !important; }
+#stBody .lay .lay-r > .choice.pics .opt { flex-direction: row !important; align-items: center !important; justify-content: flex-start !important; gap: 16px !important;
+  height: 100% !important; min-height: 0 !important; padding: 6px 16px 6px 6px !important; text-align: left !important; font-size: clamp(16px, 1.25vw, 20px) !important; }
+#stBody .lay .lay-r > .choice.pics .opt img { flex: none !important; height: 100% !important; width: auto !important; aspect-ratio: 216 / 116 !important; min-height: 0; border-radius: 10px !important; }
+#stBody .choice.pics .opt b { font-weight: 600 !important; line-height: 1.25; white-space: normal; text-align: left; }
+@media (min-width: 701px) {
+  /* the list takes the height the story picture gives it (it never makes the box taller than the picture) */
+  #stBody .lay .lay-r > .choice.pics { contain: size; min-height: 0; }
+}
+@media (max-width: 700px) {
+  /* rows grow with their name; the picture keeps a fixed width */
+  #stBody .lay .lay-r > .choice.pics .opt { height: auto !important; min-height: 64px !important; font-size: 16px !important; }
+  #stBody .lay .lay-r > .choice.pics .opt img { width: 104px !important; height: auto !important; }
+}
+/* the caption under the story picture: small and grey, so the question and the options lead */
+#stBody .lay.w55 .pic-card figcaption { color: #6A7080 !important; font-size: clamp(14px, 1.1vw, 16px) !important; }
+#stBody .lay.w55 .pic-card figcaption b { color: #0E1A40; }
+
+/* ---------- all answer cards: names in semibold, the same as the Your Turn picture options ---------- */
+#stBody .choice .opt, #stBody .choice .opt b, #stBody .scard b,
+#stBody .flip .face b, #stBody .tile { font-weight: 600 !important; }
+#stBody .choice .opt::before { font-weight: 600 !important; }
+#stBody #checkBtn, #stBody #doneBtn { font-weight: 600 !important; }
+
+/* ---------- every button label in semibold ---------- */
+.btn, .btn *, .listen-btn, .listen-btn *, .hint-btn, .hint-btn *, .ov-go { font-weight: 600 !important; }
+
+/* ---------- Your Turn: options column 45% wide; the story picture is framed 3:2 so the row (and the option pictures) keep their height ---------- */
+@media (min-width: 701px) {
+  #stBody .lay.w55:has(.choice.pics) .pic-card img { aspect-ratio: 3 / 2; height: auto; flex: none; object-fit: cover; object-position: center; }
+}
+
+/* ---------- matching: the box grows to hold everything, so "Matched n of 10" sits inside it (zoom-to-fit then sees the real size) ---------- */
+#stBody .match-lay > .signs-box { min-height: max-content; }
+#stBody .match-lay .seen-n { margin: 14px 0 0 !important; }
+
+/* ---------- text weight: three steps only (headings 700, labels and emphasis 600, reading text 500) ---------- */
+/* headings */
+.map-title, .ov-title, #stName, .read-top h3, #modalTitle, #stBody .fb-title, .fb .fb-title { font-weight: 700 !important; }
+/* emphasis and small labels */
+.pic-card figcaption b, .you-said span, .ov-stats b, #clockTxt, .rm-txt b, .bank-tab, .kw { font-weight: 600 !important; }
+#instrText, #instrText * { font-weight: 500 !important; }
+/* reading text: captions, the narrator's speech, counters */
+.scene-cap, .pic-card figcaption, .intro-say, .seen-n, .sel-n, .crumb { font-weight: 500 !important; }
+.scene-cap .kw8, .pic-card figcaption .kw8, .intro-say .kw8, #instrText .kw8, .fb-title .kw8 { font-weight: inherit !important; }
+
+/* ---------- home: the stage title and its description run across the whole panel; the numbers and Start sit beside the picture ---------- */
+.home-wrap:not(.mid-map) .ov-main { display: contents; }
+body .home-wrap:not(.mid-map) .ov-in, body.uz .home-wrap:not(.mid-map) .ov-in { row-gap: 0 !important; align-content: center; }
+.home-wrap:not(.mid-map) .ov-title, .home-wrap:not(.mid-map) .ov-body { grid-column: 1 / -1; }
+.home-wrap:not(.mid-map) .ov-act { grid-column: 1; grid-row: 3; align-self: center; }
+.home-wrap:not(.mid-map) .ov-art { grid-column: 2; grid-row: 3; align-self: center; }
+.home-wrap:not(.mid-map) .ov-short { display: block !important; -webkit-line-clamp: unset !important; overflow: visible !important; max-width: 30em !important; }
+
+/* ---------- Your Turn question 2: one wide picture, the answer bar on its bottom edge (type, or tap the big mic and talk) ---------- */
+#stBody > .q2-scene { display: flex; flex-direction: column; gap: 16px; width: 100%; height: 100%; min-height: 0; }
+.q2-pic { position: relative; flex: 1 1 auto; min-height: 240px; margin: 0; border-radius: 18px; overflow: hidden; box-shadow: 0 18px 36px -22px rgba(14, 26, 64, .55); }
+.q2-pic > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; display: block; }
+.q2-pic::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 38%; background: linear-gradient(to top, rgba(14, 26, 64, .45), rgba(14, 26, 64, 0)); pointer-events: none; }
+.q2-chose { margin: 0 auto 0 0; color: #6A7080; font-size: clamp(14px, 1.1vw, 16px); font-weight: 500; }
+.q2-chose b { color: #0E1A40; font-weight: 600; }
+.ans-bar { position: absolute; z-index: 2; left: 50%; bottom: 24px; transform: translateX(-50%); width: min(720px, calc(100% - 48px)); height: 60px; box-sizing: border-box;
+  display: flex; align-items: center; gap: 12px; padding: 0 84px 0 24px; border-radius: 999px; background: #fff; box-shadow: 0 10px 28px -12px rgba(14, 26, 64, .5); }
+.ans-bar input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; font: inherit; font-size: 17px; font-weight: 500; color: #0E1A40; }
+.ans-bar input::placeholder { color: #6A7080; font-weight: 500; }
+.ans-bar:focus-within { box-shadow: 0 0 0 3px #3557C5, 0 10px 28px -12px rgba(14, 26, 64, .5); }
+.ans-time { display: none; flex: none; font-size: 17px; font-weight: 600; color: #0E1A40; font-variant-numeric: tabular-nums; }
+.ans-bar.on .ans-time { display: block; }
+.ans-mic { position: absolute; right: -2px; top: 50%; transform: translateY(-50%); width: 72px; height: 72px; border-radius: 50%; border: 3px solid #fff; padding: 0; cursor: pointer;
+  display: grid; place-items: center; background: #0E1A40; color: #fff; box-shadow: 0 8px 20px -8px rgba(14, 26, 64, .6); transition: transform .15s; }
+.ans-mic:hover { transform: translateY(-50%) scale(1.04); }
+.ans-mic:focus-visible { outline: 3px solid #3557C5; outline-offset: 2px; }
+.ans-mic .mic-ico svg { width: 28px; height: 28px; display: block; }
+.ans-mic .mic-wave { display: none; align-items: center; gap: 3px; height: 26px; }
+.ans-mic .mic-wave i { display: block; width: 3px; height: 30%; border-radius: 2px; background: #fff; animation: ansWave 1s ease-in-out infinite; }
+.ans-mic .mic-wave i:nth-child(2n) { animation-delay: -.3s; } .ans-mic .mic-wave i:nth-child(3n) { animation-delay: -.6s; } .ans-mic .mic-wave i:nth-child(4n) { animation-delay: -.15s; }
+.ans-bar.on .ans-mic { background: linear-gradient(135deg, #4C8DF0, #6B4BD3 55%, #D33F7D); }
+.ans-bar.on .ans-mic .mic-ico { display: none; }
+.ans-bar.on .ans-mic .mic-wave { display: flex; }
+@keyframes ansWave { 0%, 100% { height: 25%; } 50% { height: 100%; } }
+@media (prefers-reduced-motion: reduce) { .ans-mic .mic-wave i { animation: none; height: 60%; } }
+.q2-scene > .row-btns { flex: none; margin: 0 !important; display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
+.q2-scene > .row-btns .opt-note { margin: 0 4px 0 0 !important; }
+.q2-scene > .row-btns audio { height: 40px; width: 240px; }
+@media (max-width: 700px) {
+  #stBody > .q2-scene { height: auto; }
+  .q2-pic { flex: none; aspect-ratio: 1116 / 600; min-height: 0; }
+  .q2-scene > .row-btns .q2-chose { flex: 1 0 100%; }
+  .ans-bar { bottom: 14px; width: calc(100% - 28px); height: 52px; padding: 0 64px 0 18px; }
+  .ans-bar input { font-size: 16px; }
+  .ans-mic { width: 58px; height: 58px; }
+  .q2-scene > .row-btns { flex-wrap: wrap; }
+  .q2-scene > .row-btns audio { width: 100%; order: 5; }
+}
